@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DLDR 2026 Registration — DLCF Ota Region</title>
+  <style>
+    :root {
+      --navy: #0b193d;
+      --navy-light: #162b5c;
+      --gold: #d4a024;
+      --gold-soft: #fdf6e3;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --danger: #dc2626;
+      --success: #15803d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding: 20px 12px 48px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(11, 25, 61, 0.12);
+    }
+
+    /* Flyer Header */
+    .flyer-wrapper {
+      width: 100%;
+      background: var(--navy);
+      position: relative;
+    }
+
+    .flyer-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+
+    /* Info Strip below flyer */
+    .event-strip {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 16px 24px;
+      text-align: center;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .event-strip .theme {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #ffe299;
+      letter-spacing: 0.4px;
+    }
+
+    .event-strip .meta {
+      font-size: 0.88rem;
+      color: #dbeafe;
+      margin-top: 4px;
+    }
+
+    /* Form Body */
+    .form-body {
+      padding: 28px 24px 32px;
+    }
+
+    .section-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--navy);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding-bottom: 6px;
+      margin: 22px 0 14px;
+      border-bottom: 2px solid var(--gold-soft);
+    }
+
+    .section-title:first-child {
+      margin-top: 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .full-width {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+
+    .req {
+      color: var(--danger);
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: #fff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      outline: none;
+      border-color: var(--navy-light);
+      box-shadow: 0 0 0 3px rgba(22, 43, 92, 0.12);
+    }
+
+    /* Quick Date Pills */
+    .date-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .date-pill {
+      padding: 5px 11px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--navy);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .date-pill:hover,
+    .date-pill.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    /* Radio Chips */
+    .radio-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .radio-group label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      cursor: pointer;
+      margin: 0;
+      background: #fff;
+    }
+
+    .radio-group input[type="radio"] {
+      width: auto;
+      accent-color: var(--navy);
+    }
+
+    .submit-btn {
+      width: 100%;
+      margin-top: 26px;
+      padding: 14px;
+      background: var(--navy);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .submit-btn:hover {
+      background: var(--navy-light);
+    }
+
+    .submit-btn:active {
+      transform: scale(0.99);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    /* Confirmation View */
+    .success-box {
+      display: none;
+      padding: 40px 24px;
+      text-align: center;
+    }
+
+    .success-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: #dcfce7;
+      color: var(--success);
+      font-size: 2rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .ref-badge {
+      display: inline-block;
+      margin: 12px 0 18px;
+      padding: 8px 16px;
+      background: var(--gold-soft);
+      border: 1px dashed var(--gold);
+      border-radius: 8px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: 0.8px;
+    }
+
+    .summary-card {
+      text-align: left;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin: 0 auto 22px;
+      max-width: 480px;
+      font-size: 0.9rem;
+    }
+
+    .summary-card p {
+      margin-bottom: 6px;
+    }
+
+    .secondary-btn {
+      padding: 11px 22px;
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    @media (max-width: 600px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .form-body {
+        padding: 20px 16px 26px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="flyer-wrapper">
+      <img
+        id="retreatFlyer"
+        src="images.jpg"
+        alt="DLDR 2026 Retreat Flyer — Fresh Focus on Jesus Our Redeemer"
+        class="flyer-img"
+      />
+    </div>
+
+    <div class="event-strip">
+      <div class="theme">REGISTRATION FORM</div>
+      <div class="meta">
+        DLCF Ota Region • Deeper Life Ogun West State, Ota Tollgate, Ogun State
+      </div>
+    </div>
+
+    <!-- REGISTRATION FORM -->
+    <form id="registrationForm" class="form-body">
+      <div class="section-title">1. Registration Date</div>
+      <div class="grid">
+        <div class="field full-width">
+          <label for="regDate">Date of Registration <span class="req">*</span></label>
+          <input type="date" id="regDate" name="regDate" required />
+          <div class="date-pills">
+            <button type="button" class="date-pill" data-date="today">Today</button>
+            <button type="button" class="date-pill" data-date="2026-12-24">Dec 24</button>
+            <button type="button" class="date-pill" data-date="2026-12-25">Dec 25</button>
+            <button type="button" class="date-pill" data-date="2026-12-26">Dec 26</button>
+            <button type="button" class="date-pill" data-date="2026-12-27">Dec 27</button>
+            <button type="button" class="date-pill" data-date="2026-12-28">Dec 28</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title">2. Personal Information</div>
+      <div class="grid">
+        <div class="field">
+          <label for="title">Title <span class="req">*</span></label>
+          <select id="title" name="title" required>
+            <option value="">-- Select Title --</option>
+            <option value="Mr">Mr</option>
+            <option value="Mrs">Mrs</option>
+            <option value="Miss">Miss</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Gender <span class="req">*</span></label>
+          <div class="radio-group">
+            <label><input type="radio" name="gender" value="Male" required /> Male</label>
+            <label><input type="radio" name="gender" value="Female" required /> Female</label>
+          </div>
+        </div>
+
+        <div class="field full-width">
+          <label for="fullName">Full Name <span class="req">*</span></label>
+          <input type="text" id="fullName" name="fullName" placeholder="Surname First, then Other Names" required />
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone Number <span class="req">*</span></label>
+          <input type="tel" id="phone" name="phone" placeholder="e.g. 08012345678" required />
+        </div>
+
+        <div class="field">
+          <label for="whatsapp">WhatsApp Number <span class="req">*</span></label>
+          <input type="tel" id="whatsapp" name="whatsapp" placeholder="e.g. 08012345678" required />
+        </div>
+
+        <div class="field full-width">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" placeholder="example@email.com" />
+        </div>
+
+        <div class="field full-width">
+          <label for="houseAddress">House Address <span class="req">*</span></label>
+          <input type="text" id="houseAddress" name="houseAddress" placeholder="Enter your home / residential address" required />
+        </div>
+      </div>
+
+      <div class="section-title">3. Fellowship &amp; Category Details</div>
+      <div class="grid">
+        <div class="field">
+          <label for="category">Category <span class="req">*</span></label>
+          <select id="category" name="category" required>
+            <option value="">-- Select Category --</option>
+            <option value="Student">Student</option>
+            <option value="Corper">Corper</option>
+            <option value="Youth">Youth</option>
+            <option value="Staff">Staff</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="membership">Membership Status <span class="req">*</span></label>
+          <select id="membership" name="membership" required>
+            <option value="">-- Select Status --</option>
+            <option value="Worker">Worker</option>
+            <option value="Member">Member</option>
+            <option value="Guest">Guest</option>
+          </select>
+        </div>
+
+        <div class="field full-width">
+          <label for="university">University / Institution <span class="req">*</span></label>
+          <input type="text" id="university" name="university" placeholder="e.g. Covenant University, Bells Tech, etc." required />
+        </div>
+
+        <div class="field">
+          <label for="fellowshipCenter">Fellowship Center <span class="req">*</span></label>
+          <input type="text" id="fellowshipCenter" name="fellowshipCenter" placeholder="Enter your DLCF center" required />
+        </div>
+
+        <div class="field">
+          <label for="groupRegion">Group <span class="req">*</span></label>
+          <input type="text" id="groupRegion" name="groupRegion" placeholder="Enter your group" required />
+        </div>
+      </div>
+
+      <button type="submit" id="submitBtn" class="submit-btn">Complete Registration</button>
+    </form>
+
+    <!-- SUCCESS CONFIRMATION SCREEN -->
+    <div id="successBox" class="success-box">
+      <div class="success-icon">✓</div>
+      <h2>Registration Successful!</h2>
+      <p style="color: var(--muted); margin-top: 4px;">
+        Welcome to DLDR 2026 — <strong>Fresh Focus on Jesus Our Redeemer</strong>.
+      </p>
+      <div class="ref-badge" id="refCode">DLDR26-0000</div>
+      <div class="summary-card" id="summaryCard"></div>
+      <button type="button" id="resetBtn" class="secondary-btn">Register Another Person</button>
+    </div>
+  </div>
+
+  <script>
+    // Paste your deployed Google Apps Script Web App URL here to connect to Google Sheets
+    const SUBMISSION_URL = "";
+
+    const form = document.getElementById("registrationForm");
+    const regDateInput = document.getElementById("regDate");
+    const submitBtn = document.getElementById("submitBtn");
+    const successBox = document.getElementById("successBox");
+    const summaryCard = document.getElementById("summaryCard");
+    const refCodeEl = document.getElementById("refCode");
+    const resetBtn = document.getElementById("resetBtn");
+
+    function getTodayISO() {
+      const now = new Date();
+      const offset = now.getTimezoneOffset() * 60000;
+      return new Date(now - offset).toISOString().split("T")[0];
+    }
+
+    // Default date to today
+    regDateInput.value = getTodayISO();
+
+    // Quick date pill buttons
+    document.querySelectorAll(".date-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const val = btn.dataset.date === "today" ? getTodayISO() : btn.dataset.date;
+        regDateInput.value = val;
+        document.querySelectorAll(".date-pill").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+      });
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Submitting...";
+
+      const formData = new FormData(form);
+      const refId = "DLDR26-" + Math.floor(1000 + Math.random() * 9000);
+      const record = {
+        refId,
+        regDate: formData.get("regDate"),
+        title: formData.get("title"),
+        fullName: (formData.get("fullName") || "").trim(),
+        gender: formData.get("gender"),
+        phone: (formData.get("phone") || "").trim(),
+        whatsapp: (formData.get("whatsapp") || "").trim() || "N/A",
+        email: (formData.get("email") || "").trim() || "N/A",
+        houseAddress: (formData.get("houseAddress") || "").trim(),
+        category: formData.get("category"),
+        membership: formData.get("membership"),
+        university: (formData.get("university") || "").trim(),
+        fellowshipCenter: (formData.get("fellowshipCenter") || "").trim(),
+        groupRegion: (formData.get("groupRegion") || "").trim(),
+        submittedAt: new Date().toISOString()
+      };
+
+      // Send to Google Sheet backend if URL is configured
+      if (SUBMISSION_URL) {
+        try {
+          await fetch(SUBMISSION_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(record)
+          });
+        } catch (err) {
+          console.error("Submission error:", err);
+        }
+      }
+
+      // Show confirmation screen
+      refCodeEl.textContent = record.refId;
+      summaryCard.innerHTML = `
+        <p><strong>Date:</strong> ${record.regDate}</p>
+        <p><strong>Name:</strong> ${record.title} ${record.fullName} (${record.gender})</p>
+        <p><strong>Phone:</strong> ${record.phone}</p>
+        <p><strong>WhatsApp:</strong> ${record.whatsapp}</p>
+        <p><strong>House Address:</strong> ${record.houseAddress}</p>
+        <p><strong>Category / Status:</strong> ${record.category} • ${record.membership}</p>
+        <p><strong>Institution:</strong> ${record.university}</p>
+        <p><strong>Center / Group:</strong> ${record.fellowshipCenter} (${record.groupRegion})</p>
+      `;
+
+      form.style.display = "none";
+      successBox.style.display = "block";
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Complete Registration";
+    });
+
+    resetBtn.addEventListener("click", () => {
+      const keepDate = regDateInput.value;
+      form.reset();
+      regDateInput.value = keepDate;
+      successBox.style.display = "none";
+      form.style.display = "block";
+    });
+  </script>
+</body>
+</html>
